@@ -1,0 +1,43 @@
+name: Ingest CouchDB (Manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Max docs to fetch'
+        required: false
+        default: '1000'
+      selector_path:
+        description: 'Path to Mango selector JSON (if set, uses couchdb-select)'
+        required: false
+        default: ''
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.2
+      - name: Install deps
+        run: bun install
+      - name: Run CouchDB ingestion
+        env:
+          COUCH_URL: ${{ secrets.COUCH_URL }}
+          COUCH_DB: ${{ secrets.COUCH_DB }}
+          COUCH_USER: ${{ secrets.COUCH_USER }}
+          COUCH_PASS: ${{ secrets.COUCH_PASS }}
+        run: |
+          if [ -n "${{ inputs.selector_path }}" ]; then
+            echo "Running couchdb-select with selector ${{ inputs.selector_path }}"
+            bun run ingest:couchdb-select --batch 500 --max ${{ inputs.limit }} --selector-file "${{ inputs.selector_path }}"
+          else
+            echo "Running couchdb (all docs) with limit ${{ inputs.limit }}"
+            bun run ingest:couchdb --limit ${{ inputs.limit }}
+          fi
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: couchdb-ingest-output
+          path: dist/ingest/couchdb

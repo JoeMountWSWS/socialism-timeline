@@ -1,0 +1,339 @@
+openapi: 3.0.3
+info:
+  title: Workers' History Timeline API
+  version: 0.1.0
+  description: >-
+    API contract for an interactive timeline of workers' movements, Marxism, and socialism.
+    The API returns events, entities (people, organizations, concepts, locations), sources,
+    and tags, with support for date-range filtering, zoom levels, full-text search, and drilldowns.
+servers:
+  - url: https://localhost:3000
+paths:
+  /api/v1/export/jsonld:
+    get:
+      summary: Export full dataset as JSON-LD graph
+      responses:
+        '200':
+          description: JSON-LD graph with events, entities, sources, and tags (SKOS)
+          content:
+            application/ld+json:
+              schema:
+                type: object
+  /api/v1/export/events.csv:
+    get:
+      summary: Export events as CSV
+      responses:
+        '200':
+          description: CSV of canonical event fields
+          content:
+            text/csv:
+              schema:
+                type: string
+  /api/v1/export/csvw:
+    get:
+      summary: CSVW metadata for events.csv
+      responses:
+        '200':
+          description: CSV on the Web metadata JSON document
+          content:
+            application/csvm+json:
+              schema:
+                type: object
+  /api/v1/export/datapackage:
+    get:
+      summary: Download datapackage zip with CSV, CSVW, JSON-LD and context
+      responses:
+        '200':
+          description: Frictionless Data Package ZIP
+          content:
+            application/zip:
+              schema:
+                type: string
+  /api/v1/events:
+    get:
+      summary: List events
+      description: Returns events filtered by date range, zoom level, types, tags, entities, and search query.
+      parameters:
+        - in: query
+          name: from
+          schema:
+            type: string
+            format: date
+          description: Inclusive start date (YYYY-MM-DD). If omitted, uses earliest available.
+        - in: query
+          name: to
+          schema:
+            type: string
+            format: date
+          description: Inclusive end date (YYYY-MM-DD). If omitted, uses latest available.
+        - in: query
+          name: zoom
+          schema:
+            type: integer
+            minimum: 0
+            maximum: 5
+          description: Zoom level from 0 (world-historic) to 5 (day-level events).
+        - in: query
+          name: types
+          schema:
+            type: array
+            items:
+              type: string
+          style: form
+          explode: true
+          description: Filter by event types (e.g., revolution, strike, publication, party-formation).
+        - in: query
+          name: tags
+          schema:
+            type: array
+            items:
+              type: string
+          style: form
+          explode: true
+          description: Filter by tag slugs.
+        - in: query
+          name: entities
+          schema:
+            type: array
+            items:
+              type: string
+          style: form
+          explode: true
+          description: Filter events involving any of the given entity IDs.
+        - in: query
+          name: q
+          schema:
+            type: string
+          description: Full-text search across title and summary.
+        - in: query
+          name: page
+          schema:
+            type: integer
+            minimum: 1
+          description: Page number for pagination.
+        - in: query
+          name: pageSize
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+          description: Page size for pagination.
+        - in: query
+          name: include
+          schema:
+            type: array
+            items:
+              type: string
+              enum: [entities, sources]
+          style: form
+          explode: true
+          description: Include related entities and/or sources embedded in response.
+      responses:
+        '200':
+          description: A paginated list of events
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total:
+                    type: integer
+                  page:
+                    type: integer
+                  pageSize:
+                    type: integer
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Event'
+  /api/v1/events/{id}:
+    get:
+      summary: Get a single event by ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Event details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Event'
+        '404':
+          description: Not found
+  /api/v1/entities:
+    get:
+      summary: List entities
+      parameters:
+        - in: query
+          name: types
+          schema:
+            type: array
+            items:
+              type: string
+          style: form
+          explode: true
+        - in: query
+          name: q
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of entities
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Entity'
+  /api/v1/sources:
+    get:
+      summary: List sources
+      parameters:
+        - in: query
+          name: types
+          schema:
+            type: array
+            items:
+              type: string
+          style: form
+          explode: true
+        - in: query
+          name: q
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of sources
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Source'
+  /api/v1/tags:
+    get:
+      summary: List tags
+      responses:
+        '200':
+          description: List of tags
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Tag'
+components:
+  schemas:
+    Event:
+      type: object
+      required: [id, title, startDate]
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        summary:
+          type: string
+        type:
+          type: string
+          description: Event type (e.g., revolution, strike, publication, party-formation)
+        startDate:
+          type: string
+          format: date
+        endDate:
+          type: string
+          format: date
+          nullable: true
+        datePrecision:
+          type: string
+          enum: [year, month, day]
+        importance:
+          type: integer
+          minimum: 0
+          maximum: 5
+        minZoom:
+          type: integer
+          minimum: 0
+          maximum: 5
+        maxZoom:
+          type: integer
+          minimum: 0
+          maximum: 5
+        tags:
+          type: array
+          items:
+            type: string
+        entities:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string }
+              role: { type: string }
+        sources:
+          type: array
+          items:
+            type: string
+        parentId:
+          type: string
+          nullable: true
+        location:
+          type: string
+        geo:
+          type: object
+          properties:
+            lat: { type: number }
+            lon: { type: number }
+    Entity:
+      type: object
+      required: [id, type, name]
+      properties:
+        id: { type: string }
+        type:
+          type: string
+          enum: [person, organization, publication, concept, location]
+        name: { type: string }
+        aliases:
+          type: array
+          items: { type: string }
+        description: { type: string }
+        birthDate: { type: string, format: date, nullable: true }
+        deathDate: { type: string, format: date, nullable: true }
+        foundedDate: { type: string, format: date, nullable: true }
+        dissolvedDate: { type: string, format: date, nullable: true }
+        links:
+          type: array
+          items:
+            type: object
+            properties:
+              label: { type: string }
+              url: { type: string }
+    Source:
+      type: object
+      required: [id, type, title]
+      properties:
+        id: { type: string }
+        type:
+          type: string
+          enum: [wsws_article, book, speech, document, website]
+        title: { type: string }
+        authors:
+          type: array
+          items: { type: string }
+        date: { type: string, format: date, nullable: true }
+        url: { type: string }
+        publication: { type: string }
+        citation: { type: string }
+    Tag:
+      type: object
+      required: [slug, label]
+      properties:
+        slug: { type: string }
+        label: { type: string }
+        parent:
+          type: string
+          nullable: true

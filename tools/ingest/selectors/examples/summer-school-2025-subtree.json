@@ -1,0 +1,5 @@
+{
+  "selector": {
+    "path": { "$regex": "^/en/special/pages/sep-2025-summer-school" }
+  }
+}

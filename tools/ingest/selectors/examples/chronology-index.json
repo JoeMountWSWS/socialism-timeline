@@ -1,0 +1,5 @@
+{
+  "selector": {
+    "path": { "$eq": "/en/special/pages/chronology.html" }
+  }
+}

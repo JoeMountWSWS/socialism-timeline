@@ -1,0 +1,95 @@
+[
+  {
+    "id": "event-1848-communist-manifesto",
+    "title": "Publication of the Communist Manifesto",
+    "summary": "Karl Marx and Friedrich Engels publish the Communist Manifesto, a foundational text of scientific socialism.",
+    "type": "publication",
+    "startDate": "1848-02-21",
+    "endDate": null,
+    "datePrecision": "day",
+    "importance": 5,
+    "minZoom": 0,
+    "maxZoom": 5,
+    "tags": ["marxism", "publication"],
+    "entities": [
+      { "id": "person-karl-marx", "role": "author" },
+      { "id": "person-friedrich-engels", "role": "author" }
+    ],
+    "sources": ["src-wsws-manifesto-overview"],
+    "parentId": null,
+    "location": "London"
+  },
+  {
+    "id": "event-1871-paris-commune",
+    "title": "The Paris Commune",
+    "summary": "The working class seizes power in Paris, establishing the Paris Commune.",
+    "type": "revolution",
+    "startDate": "1871-03-18",
+    "endDate": "1871-05-28",
+    "datePrecision": "day",
+    "importance": 5,
+    "minZoom": 0,
+    "maxZoom": 5,
+    "tags": ["revolution", "france"],
+    "entities": [],
+    "sources": [],
+    "parentId": null,
+    "location": "Paris"
+  },
+  {
+    "id": "event-1917-russian-revolution",
+    "title": "October Revolution",
+    "summary": "The Bolshevik-led October Revolution brings the working class to power in Russia.",
+    "type": "revolution",
+    "startDate": "1917-11-07",
+    "endDate": null,
+    "datePrecision": "day",
+    "importance": 5,
+    "minZoom": 0,
+    "maxZoom": 5,
+    "tags": ["russia", "revolution"],
+    "entities": [
+      { "id": "person-vladimir-lenin", "role": "leader" },
+      { "id": "person-leon-trotsky", "role": "leader" }
+    ],
+    "sources": [],
+    "parentId": null,
+    "location": "Petrograd"
+  },
+  {
+    "id": "event-1938-icfi-founding",
+    "title": "Founding of the Fourth International",
+    "summary": "The Fourth International is founded under the leadership of Leon Trotsky.",
+    "type": "party-formation",
+    "startDate": "1938-09-03",
+    "endDate": null,
+    "datePrecision": "day",
+    "importance": 5,
+    "minZoom": 0,
+    "maxZoom": 5,
+    "tags": ["trotskyism", "organization"],
+    "entities": [
+      { "id": "person-leon-trotsky", "role": "founder" }
+    ],
+    "sources": [],
+    "parentId": null,
+    "location": "Périgny, France"
+  },
+  {
+    "id": "event-1995-wsws-launch",
+    "title": "Launch of the World Socialist Web Site",
+    "summary": "The WSWS is launched as the online publication of the International Committee of the Fourth International.",
+    "type": "publication",
+    "startDate": "1998-02-14",
+    "endDate": null,
+    "datePrecision": "day",
+    "importance": 4,
+    "minZoom": 0,
+    "maxZoom": 5,
+    "tags": ["wsws", "publication"],
+    "entities": [],
+    "sources": [],
+    "parentId": null,
+    "location": "Online"
+  }
+]

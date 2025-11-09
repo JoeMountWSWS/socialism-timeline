@@ -1,0 +1,9 @@
+[
+  {"slug":"marxism","label":"Marxism","parent":null},
+  {"slug":"trotskyism","label":"Trotskyism","parent":"marxism"},
+  {"slug":"revolution","label":"Revolutions","parent":null},
+  {"slug":"publication","label":"Publications","parent":null},
+  {"slug":"france","label":"France","parent":null},
+  {"slug":"russia","label":"Russia","parent":null},
+  {"slug":"wsws","label":"World Socialist Web Site","parent":null}
+]

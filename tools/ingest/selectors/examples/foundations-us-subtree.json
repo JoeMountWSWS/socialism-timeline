@@ -1,0 +1,5 @@
+{
+  "selector": {
+    "path": { "$regex": "^/en/special/library/foundations-us/" }
+  }
+}

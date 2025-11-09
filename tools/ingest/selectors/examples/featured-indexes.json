@@ -1,0 +1,11 @@
+{
+  "selector": {
+    "$or": [
+      { "path": { "$eq": "/en/special/pages/chronology.html" } },
+      { "path": { "$eq": "/en/special/library/foundations-us/00.html" } },
+      { "path": { "$eq": "/en/special/pages/library.html" } },
+      { "path": { "$eq": "/en/special/pages/sep-2023-summer-school.html" } },
+      { "path": { "$eq": "/en/special/pages/sep-2025-summer-school.html" } }
+    ]
+  }
+}
